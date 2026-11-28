@@ -10,6 +10,10 @@ public abstract class EquipoGaming {
     private int horasUso;
     private String tipo;
 
+    private Cliente cliente;
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+
 
     public EquipoGaming(String marca, String modelo, int anioAdquisicion, int horasUso, String tipo) {
         this.marca = marca;

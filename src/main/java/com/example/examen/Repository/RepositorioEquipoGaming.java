@@ -1,11 +1,7 @@
 package com.example.examen.Repository;
 
 import com.example.examen.Conexion.ConexionBD;
-import com.example.examen.Model.Consola;
-import com.example.examen.Model.EquipoGaming;
-import com.example.examen.Model.PCGamer;
-import com.example.examen.Model.SimuladorRacing;
-
+import com.example.examen.Model.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -106,13 +102,14 @@ public class RepositorioEquipoGaming {
         }
     }
 
-    public List<EquipoGaming> cargar()throws SQLException {
+    public List<EquipoGaming> cargar() throws SQLException {
         List<EquipoGaming> equipoGamings = new ArrayList<>();
-        String sql = "SELECT * FROM equipogaming";
+        String sql = "SELECT e.*, c.nombre, c.apellido, c.telefono " +
+                "FROM EquipoGaming e JOIN clientes c ON e.rut = c.rut";
 
-        try(Connection conn = ConexionBD.getConnection();
-            Statement ment = conn.createStatement();
-            ResultSet res = ment.executeQuery(sql)){
+        try (Connection conn = ConexionBD.getConnection();
+             Statement ps = conn.createStatement();
+             ResultSet res = ps.executeQuery(sql)) {
 
             while (res.next()) {
                 int id = res.getInt("uid");
@@ -122,25 +119,29 @@ public class RepositorioEquipoGaming {
                 int horasUso = res.getInt("horasUso");
                 String tipo = res.getString("tipo");
 
-                if(tipo.equals("PcGamer")){
+                EquipoGaming equipo;
+                if (tipo.equals("PcGamer")) {
                     int ram = res.getInt("ram");
                     boolean tieneGPU = res.getBoolean("gpu");
-                    PCGamer pc = new PCGamer(marca,modelo,anioAdquisicion,horasUso,tipo,ram,tieneGPU);
-                    pc.setUid(id);
-                    equipoGamings.add(pc);
-                }else if(tipo.equals("Consola")){
+                    equipo = new PCGamer(marca, modelo, anioAdquisicion, horasUso, tipo, ram, tieneGPU);
+                } else if (tipo.equals("Consola")) {
                     int gen = res.getInt("generacion");
                     int almacenamiento = res.getInt("almacenamiento");
-                    Consola nin = new Consola(marca,modelo,anioAdquisicion,horasUso,tipo,gen,almacenamiento);
-                    nin.setUid(id);
-                    equipoGamings.add(nin);
-                }else if(tipo.equals("SimuladorRacing")){
+                    equipo = new Consola(marca, modelo, anioAdquisicion, horasUso, tipo, gen, almacenamiento);
+                } else {
                     int cantidadPedales = res.getInt("cantPedales");
                     boolean tipoVolante = res.getBoolean("tipoVolante");
-                    SimuladorRacing sim = new SimuladorRacing(marca,modelo,anioAdquisicion,horasUso,tipo,tipoVolante,cantidadPedales);
-                    sim.setUid(id);
-                    equipoGamings.add(sim);
+                    equipo = new SimuladorRacing(marca, modelo, anioAdquisicion, horasUso, tipo, tipoVolante, cantidadPedales);
                 }
+
+                equipo.setUid(id);
+                equipo.setCliente(new Cliente(
+                        res.getString("rut"),
+                        res.getString("apellido"),
+                        res.getString("nombre"),
+                        res.getInt("telefono"),
+                        new ArrayList<>()));
+                equipoGamings.add(equipo);
             }
         }
         return equipoGamings;

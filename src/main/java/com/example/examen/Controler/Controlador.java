@@ -60,9 +60,9 @@ public class Controlador {
         colModelo.setCellValueFactory(c->new SimpleObjectProperty<>(c.getValue().getModelo()));
         colAnio.setCellValueFactory(c-> new SimpleObjectProperty<>(c.getValue().getAnioAdquisicion()));
         colHorasUso.setCellValueFactory(c-> new SimpleObjectProperty<>(c.getValue().getHorasUso()));
-        colNombre.setCellValueFactory(c-> new SimpleObjectProperty<>());//Falta code aqui, los tipo de datos son de otro tipo de modelo
-        colTelefono.setCellValueFactory(c-> new SimpleObjectProperty<>());
-        colRut.setCellValueFactory(c-> new SimpleObjectProperty<>());
+        colNombre.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getNombre() + " " + c.getValue().getCliente().getApellido()));
+        colTelefono.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getTelefono()));
+        colRut.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getRut()));
 
         tblDatos.setPlaceholder(new Label("No hay Dispositivos registrados"));
 
@@ -79,6 +79,7 @@ public class Controlador {
     @FXML
     public void agregar() {
         try {
+
             String rut = txtRut.getText().trim();
             String nombre = txtNombre.getText().trim();
             String apellido = txtApellido.getText().trim();
@@ -90,12 +91,7 @@ public class Controlador {
             int anio = Integer.parseInt(txtAnio.getText().trim());
             int horas = Integer.parseInt(txtHorasUso.getText().trim());
 
-            if (tipo == null || rut.length() < 3 || nombre.isEmpty() || apellido.isEmpty()
-                    || marca.isEmpty() || modelo.isEmpty()) {
-                lblMensaje.setText("Completa todos los campos obligatorios.");
-                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
-                return;
-            }
+            Cliente cliente = new Cliente(rut, apellido, nombre, telefono, new ArrayList<>());
 
             EquipoGaming equipo;
             if (tipo.equals("PcGamer")) {
@@ -111,11 +107,18 @@ public class Controlador {
                 equipo = new SimuladorRacing(marca, modelo, anio, horas,"", conVolante, pedales);
             }
 
-            Cliente cliente = new Cliente(rut, apellido, nombre, telefono, new ArrayList<>());
 
-            // El cliente primero, porque el equipo depende de él por la llave foránea
+
+
+            if (tipo == null || rut.length() < 3 || nombre.isEmpty() || apellido.isEmpty()
+                    || marca.isEmpty() || modelo.isEmpty()) {
+                lblMensaje.setText("Completa todos los campos obligatorios.");
+                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+                return;
+            }
             repoCliente.insertar(cliente);
             boolean ok = repoEquipoGaming.insertar(equipo, rut);
+
 
             if (ok) {
                 listaEquipos.add(equipo);
