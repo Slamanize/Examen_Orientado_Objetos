@@ -26,11 +26,11 @@ public abstract class EquipoGaming {
     public int getHorasUso() {return horasUso;}
     public String getTipo() {return tipo;}
 
+
     public void setTipo(String tipo) {
         this.tipo = tipo;
     }
+    public void setUid(int uid) {this.uid = uid;}
 
-    public void setUid(int uid) {
-        this.uid = uid;
-    }
+
 }

@@ -3,9 +3,10 @@ package com.example.examen.Repository;
 import com.example.examen.Conexion.ConexionBD;
 import com.example.examen.Model.Cliente;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class RepositorioCliente {
 
@@ -55,4 +56,29 @@ public class RepositorioCliente {
             return false;
         }
     }
+    public ArrayList<Cliente> cargar() throws SQLException {
+        Map<String, Cliente> clientes = new LinkedHashMap<>();
+        String sql = "SELECT c.rut, c.nombre, c.apellido, c.telefono, e.uid FROM clientes c LEFT JOIN EquipoGaming e ON c.rut = e.rut";
+
+        try (Connection conn = ConexionBD.getConnection();
+             Statement ment = conn.createStatement();
+             ResultSet res = ment.executeQuery(sql)) {
+
+            while (res.next()) {
+                String rut = res.getString("rut");
+                Cliente cliente = clientes.get(rut);
+                if (cliente == null) {
+                    cliente = new Cliente(rut, res.getString("apellido"), res.getString("nombre"), res.getInt("telefono"), new ArrayList<>());
+                    clientes.put(rut, cliente);
+                }
+                int uid = res.getInt("uid");
+                if (!res.wasNull()) {
+                    cliente.getEquipos().add(uid);
+                }
+            }
+        }
+        return new ArrayList<>(clientes.values());
+    }
 }
+
+

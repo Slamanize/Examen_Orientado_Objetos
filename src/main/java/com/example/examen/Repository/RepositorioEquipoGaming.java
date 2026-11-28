@@ -110,36 +110,39 @@ public class RepositorioEquipoGaming {
         List<EquipoGaming> equipoGamings = new ArrayList<>();
         String sql = "SELECT * FROM equipogaming";
 
-         try(Connection conn = ConexionBD.getConnection();
-             Statement ment = conn.createStatement();
-             ResultSet res = ment.executeQuery(sql)){
+        try(Connection conn = ConexionBD.getConnection();
+            Statement ment = conn.createStatement();
+            ResultSet res = ment.executeQuery(sql)){
 
-             while (res.next()) {
-                 int id = res.getInt("uid");
-                 String marca = res.getString("marca");
-                 String modelo = res.getString("modelo");
-                 int anioAdquisicion = res.getInt("anioAdquisicion");
-                 int horasUso = res.getInt("horasUso");
-                 String tipo = res.getString("tipo");
+            while (res.next()) {
+                int id = res.getInt("uid");
+                String marca = res.getString("marca");
+                String modelo = res.getString("modelo");
+                int anioAdquisicion = res.getInt("anioAdquisicion");
+                int horasUso = res.getInt("horasUso");
+                String tipo = res.getString("tipo");
 
-                 if(tipo.equals("PcGamer")){
-                     int ram = res.getInt("ram");
-                     boolean tieneGPU = res.getBoolean("gpu");
-                     PCGamer pc = new PCGamer(marca,modelo,anioAdquisicion,horasUso,tipo,ram,tieneGPU);
-                     pc.setUid(id);
-                     equipoGamings.add(pc);
-                 }else if(tipo.equals("Consola")){
-                     int gen = res.getInt("generacion");
-                     int almacenamiento = res.getInt("almacenamiento");
-                     Consola nin = new Consola(marca,modelo,anioAdquisicion,horasUso,tipo,gen,almacenamiento);
-                     nin.setUid(id);
-                     equipoGamings.add(nin);
-                 }else if(tipo.equals("SimuladorRacing")){
-                     int cantidadPedales = res.getInt("cantPedales");
-                     boolean tipoVolante = res.getBoolean("tipoVolante");
-                 }
-             }
-         }
+                if(tipo.equals("PcGamer")){
+                    int ram = res.getInt("ram");
+                    boolean tieneGPU = res.getBoolean("gpu");
+                    PCGamer pc = new PCGamer(marca,modelo,anioAdquisicion,horasUso,tipo,ram,tieneGPU);
+                    pc.setUid(id);
+                    equipoGamings.add(pc);
+                }else if(tipo.equals("Consola")){
+                    int gen = res.getInt("generacion");
+                    int almacenamiento = res.getInt("almacenamiento");
+                    Consola nin = new Consola(marca,modelo,anioAdquisicion,horasUso,tipo,gen,almacenamiento);
+                    nin.setUid(id);
+                    equipoGamings.add(nin);
+                }else if(tipo.equals("SimuladorRacing")){
+                    int cantidadPedales = res.getInt("cantPedales");
+                    boolean tipoVolante = res.getBoolean("tipoVolante");
+                    SimuladorRacing sim = new SimuladorRacing(marca,modelo,anioAdquisicion,horasUso,tipo,tipoVolante,cantidadPedales);
+                    sim.setUid(id);
+                    equipoGamings.add(sim);
+                }
+            }
+        }
         return equipoGamings;
     }
 }

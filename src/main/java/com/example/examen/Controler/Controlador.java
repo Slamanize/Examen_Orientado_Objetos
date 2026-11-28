@@ -75,6 +75,7 @@ public class Controlador {
     private final RepositorioEquipoGaming repoEquipoGaming = new RepositorioEquipoGaming();
     private final ObservableList<EquipoGaming> listaEquipos = FXCollections.observableArrayList();
 
+
     @FXML
     public void agregar() {
         try {
@@ -156,6 +157,79 @@ public class Controlador {
             lblMensaje.setText("Error al leer informacion: "+e.getMessage());
         }
     }
+
+
+    @FXML
+    public void actualizar(){
+        try {
+            if (txtIdUnico.getText().trim().isEmpty()) {
+                lblMensaje.setText("Ingresa el ID único del equipo que quieres actualizar.");
+                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+                return;
+            }
+            int uid = Integer.parseInt(txtIdUnico.getText().trim());
+
+            String rut = txtRut.getText().trim();
+            String nombre = txtNombre.getText().trim();
+            String apellido = txtApellido.getText().trim();
+            int telefono = Integer.parseInt(txtTelefono.getText().trim());
+
+            String tipo = cmbTipo.getValue();
+            String marca = txtMarca.getText().trim();
+            String modelo = txtModelo.getText().trim();
+            int anio = Integer.parseInt(txtAnio.getText().trim());
+            int horas = Integer.parseInt(txtHorasUso.getText().trim());
+
+            if (tipo == null || rut.length() < 3 || nombre.isEmpty() || apellido.isEmpty()
+                    || marca.isEmpty() || modelo.isEmpty()) {
+                lblMensaje.setText("Completa todos los campos obligatorios.");
+                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+                return;
+            }
+
+            EquipoGaming equipo;
+            if (tipo.equals("PcGamer")) {
+                int ram = Integer.parseInt(txtRam.getText().trim());
+                equipo = new PCGamer(marca, modelo, anio, horas, "", ram, chkTieneGPU.isSelected());
+            } else if (tipo.equals("Consola")) {
+                int gen = Integer.parseInt(txtGen.getText().trim());
+                int almacenamiento = Integer.parseInt(txtAlmacenamiento.getText().trim());
+                equipo = new Consola(marca, modelo, anio, horas, "", gen, almacenamiento);
+            } else {
+                boolean profesional = "Profesional".equals(cmbTipoVolante.getValue());
+                int pedales = Integer.parseInt(txtCantPedales.getText().trim());
+                equipo = new SimuladorRacing(marca, modelo, anio, horas, "", profesional, pedales);
+            }
+            equipo.setUid(uid);
+
+            Cliente cliente = new Cliente(rut, apellido, nombre, telefono, new ArrayList<>());
+
+            // Primero el equipo y despues el cliente
+            boolean okEquipo = repoEquipoGaming.actualizar(equipo);
+            boolean okCliente = repoCliente.actualizar(cliente);
+
+            if (okEquipo && okCliente) {
+                limpiar();
+                mostrarTab();
+                lblMensaje.setText("Equipo y cliente actualizados correctamente.");
+                lblMensaje.setStyle("-fx-text-fill: #1b5e20;");
+            } else if (!okEquipo) {
+                lblMensaje.setText("No se encontró un equipo con ese ID o no se pudo actualizar.");
+                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+            } else {
+                lblMensaje.setText("No se encontró un cliente con ese RUT o no se pudo actualizar.");
+                lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+            }
+        } catch (NumberFormatException e) {
+            lblMensaje.setText("Revisa que los campos numéricos tengan solo números.");
+            lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+        } catch (Exception e) {
+            e.printStackTrace();
+            lblMensaje.setText("Ocurrió un error al actualizar: " + e.getMessage());
+            lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
+        }
+    }
+
 
     public void limpiar(){
         txtRut.clear();
