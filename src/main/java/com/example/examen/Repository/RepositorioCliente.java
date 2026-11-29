@@ -27,19 +27,21 @@ public class RepositorioCliente {
         }
     }
 
-    public boolean actualizar(Cliente clientes) throws SQLException {
-        String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ? WHERE rut = ?";
+    public boolean actualizar(Cliente clientes,String rutOriginal) throws SQLException {
+        String sql = "UPDATE clientes SET nombre = ?, apellido = ?, telefono = ?, rut = ? WHERE rut = ?";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, clientes.getNombre());
             ps.setString(2, clientes.getApellido());
             ps.setInt(3, clientes.getTelefono());
             ps.setString(4, clientes.getRut());
+            ps.setString(5,rutOriginal);
 
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
             e.printStackTrace();
+            System.out.println(e.getMessage());
             return false;
         }
     }

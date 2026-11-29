@@ -51,14 +51,15 @@ public class RepositorioEquipoGaming {
     }
 
     public boolean actualizar(EquipoGaming equipoGaming) throws SQLException {
-        System.out.println("Actualizando equipoGaming: " + equipoGaming);
-        String sql = "UPDATE EquipoGaming SET marca = ?, modelo = ?, anioAdquisicion = ?, horasUso = ?, ram = ?, gpu = ?, tipoVolante = ?, cantPedales = ?, generacion = ?, almacenamiento = ? WHERE uid = ?";
+        String sql = "UPDATE EquipoGaming SET marca = ?, modelo = ?, anioAdquisicion = ?, horasUso = ?, ram = ?, gpu = ?, tipoVolante = ?, cantPedales = ?, generacion = ?, almacenamiento = ?, tipo = ?, rut = ? WHERE uid = ?";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, equipoGaming.getMarca());
             ps.setString(2, equipoGaming.getModelo());
             ps.setInt(3, equipoGaming.getAnioAdquisicion());
             ps.setInt(4, equipoGaming.getHorasUso());
+            ps.setString(12, equipoGaming.getRut());
+            ps.setString(11, equipoGaming.getTipo());
 
             if (equipoGaming instanceof PCGamer pc) {
                 ps.setInt(5, pc.getMemoriaRam());
@@ -83,7 +84,7 @@ public class RepositorioEquipoGaming {
                 ps.setNull(10, Types.INTEGER);
             }
 
-            ps.setInt(11, equipoGaming.getUid());
+            ps.setInt(13, equipoGaming.getUid());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -136,6 +137,7 @@ public class RepositorioEquipoGaming {
                 }
 
                 equipo.setUid(id);
+
                 equipo.setCliente(new Cliente(
                         res.getString("rut"),
                         res.getString("apellido"),

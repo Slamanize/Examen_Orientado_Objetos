@@ -171,6 +171,7 @@ public class Controlador {
             String nombre = txtNombre.getText().trim();
             String apellido = txtApellido.getText().trim();
             int telefono = Integer.parseInt(txtTelefono.getText().trim());
+            String rutOriginal = tblDatos.getSelectionModel().getSelectedItem().getCliente().getRut();
 
             String tipo = cmbTipo.getValue();
             String marca = txtMarca.getText().trim();
@@ -199,12 +200,15 @@ public class Controlador {
                 equipo = new SimuladorRacing(marca, modelo, anio, horas, "", profesional, pedales);
             }
             equipo.setUid(uid);
+            equipo.setRut(rut);
 
             Cliente cliente = new Cliente(rut, apellido, nombre, telefono, new ArrayList<>());
 
             // Primero el equipo y despues el cliente
+
             boolean okEquipo = repoEquipoGaming.actualizar(equipo);
-            boolean okCliente = repoCliente.actualizar(cliente);
+            boolean okCliente = repoCliente.actualizar(cliente,rutOriginal);
+
 
             if (okEquipo && okCliente) {
                 limpiar();
