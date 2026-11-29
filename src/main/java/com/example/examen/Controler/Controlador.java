@@ -233,6 +233,21 @@ public class Controlador {
         }
     }
 
+    @FXML
+    public void eliminar(){
+        EquipoGaming selec = tblDatos.getSelectionModel().getSelectedItem();
+        if (selec == null) {
+            lblMensaje.setText("Seleccione un equipo.");
+            lblMensaje.setStyle("-fx-text-fill: #1b5e20;");
+            return;
+        }
+        try{
+            repoEquipoGaming.eliminar(selec);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        mostrarTab();
+    }
 
     public void limpiar(){
         txtRut.clear();
