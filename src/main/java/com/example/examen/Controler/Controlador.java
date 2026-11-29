@@ -60,6 +60,10 @@ public class Controlador {
         colTelefono.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getTelefono()));
         colRut.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getRut()));
 
+        tblDatos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, e) -> {
+            if (e != null) cargarFormulario(e);
+        });
+
         tblDatos.setPlaceholder(new Label("No hay Dispositivos registrados"));
 
         limpiar();
@@ -113,7 +117,7 @@ public class Controlador {
                 return;
             }
 
-            //Aqui lo del cliente
+
             repoCliente.insertar(cliente);
             equipo.setRut(rut);
             boolean ok = repoEquipoGaming.insertar(equipo, rut);
@@ -205,8 +209,7 @@ public class Controlador {
             equipo.setUid(uid);
 
             Cliente cliente = new Cliente(rut, apellido, nombre, telefono, new ArrayList<>());
-
-            // Primero el equipo y despues el cliente
+            
             boolean okEquipo = repoEquipoGaming.actualizar(equipo);
             boolean okCliente = repoCliente.actualizar(cliente);
 
@@ -247,6 +250,30 @@ public class Controlador {
             throw new RuntimeException(e);
         }
         mostrarTab();
+    }
+
+    private void cargarFormulario(EquipoGaming e) {
+        txtIdUnico.setText(String.valueOf(e.getUid()));
+        txtRut.setText(e.getCliente().getRut());
+        txtNombre.setText(e.getCliente().getNombre());
+        txtApellido.setText(e.getCliente().getApellido());
+        txtTelefono.setText(String.valueOf(e.getCliente().getTelefono()));
+        cmbTipo.setValue(e.getTipo());
+        txtMarca.setText(e.getMarca());
+        txtModelo.setText(e.getModelo());
+        txtAnio.setText(String.valueOf(e.getAnioAdquisicion()));
+        txtHorasUso.setText(String.valueOf(e.getHorasUso()));
+
+        if (e instanceof PCGamer pc) {
+            txtRam.setText(String.valueOf(pc.getMemoriaRam()));
+            chkTieneGPU.setSelected(pc.isTieneGPU());
+        } else if (e instanceof Consola c) {
+            txtGen.setText(String.valueOf(c.getGeneracion()));
+            txtAlmacenamiento.setText(String.valueOf(c.getAlmacenamiento()));
+        } else if (e instanceof SimuladorRacing s) {
+            cmbTipoVolante.setValue(s.isTipoVolante() ? "Profesional" : "Estandar");
+            txtCantPedales.setText(String.valueOf(s.getCantidadPedales()));
+        }
     }
 
     public void limpiar(){
