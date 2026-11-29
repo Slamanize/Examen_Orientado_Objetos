@@ -44,16 +44,14 @@ public class RepositorioCliente {
         }
     }
 
-    public boolean eliminar(Cliente clientes) throws SQLException {
+    public void eliminar(String rut) throws SQLException {
         String sql = "DELETE FROM clientes WHERE rut = ?";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, clientes.getRut());
-            return ps.executeUpdate() > 0;
+            ps.setString(1, rut);
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
     }
     public ArrayList<Cliente> cargar() throws SQLException {

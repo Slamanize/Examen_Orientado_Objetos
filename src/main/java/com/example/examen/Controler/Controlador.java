@@ -31,10 +31,6 @@ public class Controlador {
     @FXML private TextField txtCantPedales;
     @FXML private TextField txtIdUnico;
     @FXML private ComboBox<String> cmbEstado;
-    @FXML private Button btnAgregar;
-    @FXML private Button btnActualizar;
-    @FXML private Button btnEliminar;
-    @FXML private Button btnLimpiar;
     @FXML private Label lblMensaje;
 
     @FXML private TableView<EquipoGaming> tblDatos;
@@ -116,7 +112,10 @@ public class Controlador {
                 lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
                 return;
             }
+
+            //Aqui lo del cliente
             repoCliente.insertar(cliente);
+            equipo.setRut(rut);
             boolean ok = repoEquipoGaming.insertar(equipo, rut);
 
 
@@ -243,6 +242,7 @@ public class Controlador {
         }
         try{
             repoEquipoGaming.eliminar(selec);
+            repoCliente.eliminar(selec.getRut());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -268,6 +268,5 @@ public class Controlador {
         cmbEstado.getSelectionModel().clearSelection();
         lblMensaje.setText("El formulario se a limpiado correctamente.");
         lblMensaje.setStyle("-fx-text-fill: #1b5e20;");
-
     }
 }
