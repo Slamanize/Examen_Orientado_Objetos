@@ -51,7 +51,8 @@ public class RepositorioEquipoGaming {
     }
 
     public boolean actualizar(EquipoGaming equipoGaming) throws SQLException {
-        String sql = "UPDATE EquipoGaming SET marca = ?, modelo = ?, anioAdquisicion = ?, horasUso = ?, ram = ?, gpu = ?, tipoVolante = ?, cantVolantes = ?, generacion = ?, almacenamiento = ? WHERE uid = ?";
+        System.out.println("Actualizando equipoGaming: " + equipoGaming);
+        String sql = "UPDATE EquipoGaming SET marca = ?, modelo = ?, anioAdquisicion = ?, horasUso = ?, ram = ?, gpu = ?, tipoVolante = ?, cantPedales = ?, generacion = ?, almacenamiento = ? WHERE uid = ?";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, equipoGaming.getMarca());

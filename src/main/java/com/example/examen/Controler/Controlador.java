@@ -226,7 +226,6 @@ public class Controlador {
             lblMensaje.setText("Ocurrió un error al actualizar: " + e.getMessage());
             lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
         }
-        mostrarTab();
 
     }
 
