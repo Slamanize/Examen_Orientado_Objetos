@@ -173,7 +173,7 @@ public class Controlador {
                 lblMensaje.setStyle("-fx-text-fill: #b71c1c;");
                 return;
             }
-            int uid = Integer.parseInt(txtIdUnico.getText().trim());
+            int uid = tblDatos.getSelectionModel().getSelectedItem().getUid();
 
             String rut = txtRut.getText().trim();
             String nombre = txtNombre.getText().trim();
