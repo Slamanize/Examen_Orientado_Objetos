@@ -17,7 +17,7 @@ public class SimuladorRacing extends EquipoGaming {
 
 
     public int precioTotal(){
-        if(!tipoVolante){
+        if(tipoVolante){
             return precio*getHorasUso()+2000;
         }
         return precio*getHorasUso();
