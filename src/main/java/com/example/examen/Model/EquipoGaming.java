@@ -10,6 +10,7 @@ public abstract class EquipoGaming {
     private int horasUso;
     private String tipo;
     private String rut;
+    private int precio;
 
     private Cliente cliente;
     public Cliente getCliente() { return cliente; }
@@ -39,4 +40,6 @@ public abstract class EquipoGaming {
 
     public void setRut(String rut) {this.rut = rut;}
     public String getRut() {return rut;}
+
+    public int precioTotal(){return 0;};
 }

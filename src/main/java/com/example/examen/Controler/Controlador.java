@@ -43,6 +43,7 @@ public class Controlador {
     @FXML private TableColumn<EquipoGaming, String> colNombre;
     @FXML private TableColumn<EquipoGaming, Integer> colTelefono;
     @FXML private TableColumn<EquipoGaming, String> colRut;
+    @FXML private TableColumn<EquipoGaming, Integer> colPrecio;
 
     public void initialize() throws SQLException {
         cmbTipo.getItems().setAll("PcGamer","Consola","SimuladorRacing");
@@ -59,6 +60,7 @@ public class Controlador {
         colNombre.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getNombre() + " " + c.getValue().getCliente().getApellido()));
         colTelefono.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getTelefono()));
         colRut.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCliente().getRut()));
+        colPrecio.setCellValueFactory(c-> new SimpleObjectProperty<>(c.getValue().precioTotal()));
 
         tblDatos.setPlaceholder(new Label("No hay Dispositivos registrados"));
 

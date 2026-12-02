@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" prefHeight="720.0" prefWidth="820.0" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.examen.Controler.Controlador">
+<VBox alignment="TOP_CENTER" prefHeight="720.0" prefWidth="894.0" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.examen.Controler.Controlador">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -312,6 +312,7 @@
             <TableColumn fx:id="colNombre" prefWidth="90.0" text="Nombre" />
             <TableColumn fx:id="colTelefono" prefWidth="120.0" text="Telefono" />
             <TableColumn fx:id="colRut" prefWidth="100.0" text="Rut" />
+            <TableColumn fx:id="colPrecio" prefWidth="75.0" text="Precio" />
          </columns>
       </TableView>
       <Label fx:id="lblMensaje" prefHeight="17.0" prefWidth="720.0">
